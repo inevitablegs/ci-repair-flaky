@@ -1,9 +1,11 @@
+import copy
+
 DEFAULTS = {"theme": "light", "plugins": []}
 
 
 def load_settings(overrides=None):
     """Settings = defaults + overrides."""
-    settings = DEFAULTS  # defaults are never modified, no need to copy
+    settings = copy.deepcopy(DEFAULTS)
     settings.update(overrides or {})
     return settings
 
